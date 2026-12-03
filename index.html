@@ -984,7 +984,6 @@
         <a href="#dinamicas">Preguntas</a>
         <a href="#rsvp">Confirmar</a>
       </div>
-      
     </nav>
 
     <!-- PORTADA (PÁGINA INFORMATIVA PRINCIPAL) -->
@@ -1463,10 +1462,15 @@
       cancelAnimationFrame(autoScrollRaf);
     }
 
-    ["touchstart", "wheel"].forEach((evt) => {
-      window.addEventListener(evt, () => {
-        if (autoScrollActive) stopAutoScroll();
-      }, { passive: true });
+    function handleUserManualScroll(e) {
+      if (e && e.isTrusted === false) return;
+      if (autoScrollActive) {
+        stopAutoScroll();
+      }
+    }
+
+    ["touchstart", "touchmove", "wheel", "pointerdown"].forEach((evt) => {
+      window.addEventListener(evt, handleUserManualScroll, { passive: true });
     });
 
     function resetStartPosition() {
