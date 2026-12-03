@@ -984,7 +984,7 @@
         <a href="#dinamicas">Preguntas</a>
         <a href="#rsvp">Confirmar</a>
       </div>
-      <button type="button" class="btn-outline" id="autoscroll-btn" onclick="toggleAutoScroll()" style="padding:5px 10px; font-size:0.72rem;">Auto: Off</button>
+      
     </nav>
 
     <!-- PORTADA (PÁGINA INFORMATIVA PRINCIPAL) -->
@@ -1432,14 +1432,7 @@
     // Desplazamiento lento hacia abajo activado únicamente al abrir el sobre
     let autoScrollActive = false;
     let autoScrollRaf = null;
-    const AUTO_SCROLL_SPEED = 0.42;
-
-    function updateAutoScrollButton() {
-      const btn = document.getElementById("autoscroll-btn");
-      if (btn) {
-        btn.textContent = autoScrollActive ? "Auto: On" : "Auto: Off";
-      }
-    }
+    const AUTO_SCROLL_SPEED = 0.24;
 
     function stepAutoScroll() {
       if (!autoScrollActive) return;
@@ -1461,7 +1454,6 @@
     function startAutoScroll() {
       if (autoScrollActive) return;
       autoScrollActive = true;
-      updateAutoScrollButton();
       cancelAnimationFrame(autoScrollRaf);
       autoScrollRaf = requestAnimationFrame(stepAutoScroll);
     }
@@ -1469,15 +1461,6 @@
     function stopAutoScroll() {
       autoScrollActive = false;
       cancelAnimationFrame(autoScrollRaf);
-      updateAutoScrollButton();
-    }
-
-    function toggleAutoScroll() {
-      if (autoScrollActive) {
-        stopAutoScroll();
-      } else {
-        startAutoScroll();
-      }
     }
 
     ["touchstart", "wheel"].forEach((evt) => {
