@@ -67,7 +67,7 @@
       border-right: 1px solid var(--border-line);
     }
 
-    /* Sobre inicial y animación de apertura */
+    /* Sobre inicial y animación lenta de apertura */
     #envelope-screen {
       position: fixed;
       inset: 0;
@@ -80,7 +80,7 @@
       padding: 24px 20px;
       text-align: center;
       overflow: hidden;
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+      transition: opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1), transform 1.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.35s ease, background 1.2s ease;
     }
 
     #envelope-screen.opening {
@@ -89,7 +89,7 @@
 
     #envelope-screen.opened {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.04);
       visibility: hidden;
       pointer-events: none;
     }
@@ -105,7 +105,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       margin-bottom: 10px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
     .env-title {
@@ -114,7 +114,7 @@
       line-height: 1.2;
       color: var(--text-main);
       margin-bottom: 4px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
     .env-name {
@@ -124,7 +124,11 @@
       line-height: 1;
       color: var(--accent-soft);
       margin-bottom: 24px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .env-cta-group {
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
     #envelope-screen.opening .env-badge,
@@ -132,7 +136,7 @@
     #envelope-screen.opening .env-name,
     #envelope-screen.opening .env-cta-group {
       opacity: 0;
-      transform: translateY(-10px);
+      transform: translateY(-12px);
       pointer-events: none;
     }
 
@@ -150,7 +154,7 @@
       cursor: pointer;
       perspective: 900px;
       margin-bottom: 22px;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease, opacity 0.55s ease;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, box-shadow 1.25s ease 0.15s, opacity 1.1s ease 0.25s;
     }
 
     .envelope-pocket {
@@ -180,7 +184,7 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       transform: translateY(0) scale(0.95);
       opacity: 0.92;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s, opacity 0.45s ease 0.2s;
+      transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, opacity 0.85s ease 0.4s;
       z-index: 1;
     }
 
@@ -217,7 +221,7 @@
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       border-top: 1px solid var(--accent);
       transform-origin: top center;
-      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 3;
     }
 
@@ -227,13 +231,13 @@
     }
 
     .envelope-card.open .envelope-letter {
-      transform: translateY(-64px) scale(1.04);
+      transform: translateY(-68px) scale(1.04);
       opacity: 1;
       z-index: 2;
     }
 
     .envelope-card.open {
-      transform: translateY(28px) scale(1.06);
+      transform: translateY(32px) scale(1.05);
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.78), 0 0 55px rgba(245, 216, 188, 0.45);
     }
 
@@ -252,7 +256,7 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      transition: transform 0.65s ease, opacity 0.65s ease;
     }
 
     .envelope-card.open .wax-seal {
@@ -267,12 +271,12 @@
       z-index: 10000;
       opacity: 0;
       background: radial-gradient(circle at 50% 50%, rgba(245, 216, 188, 0.26) 0%, rgba(217, 160, 107, 0.08) 38%, transparent 70%);
-      transition: opacity 0.45s ease;
+      transition: opacity 0.75s ease;
     }
 
     .open-burst.active {
       opacity: 1;
-      animation: burstPulse 0.95s ease-out forwards;
+      animation: burstPulse 1.6s ease-out forwards;
     }
 
     @keyframes burstPulse {
@@ -282,14 +286,14 @@
     }
 
     .phone-app.revealed .hero-inner > * {
-      animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: heroReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .phone-app.revealed .hero-inner > *:nth-child(2) { animation-delay: 0.08s; }
-    .phone-app.revealed .hero-inner > *:nth-child(3) { animation-delay: 0.16s; }
-    .phone-app.revealed .hero-inner > *:nth-child(4) { animation-delay: 0.24s; }
-    .phone-app.revealed .hero-inner > *:nth-child(5) { animation-delay: 0.32s; }
-    .phone-app.revealed .hero-inner > *:nth-child(6) { animation-delay: 0.4s; }
+    .phone-app.revealed .hero-inner > *:nth-child(2) { animation-delay: 0.12s; }
+    .phone-app.revealed .hero-inner > *:nth-child(3) { animation-delay: 0.24s; }
+    .phone-app.revealed .hero-inner > *:nth-child(4) { animation-delay: 0.36s; }
+    .phone-app.revealed .hero-inner > *:nth-child(5) { animation-delay: 0.48s; }
+    .phone-app.revealed .hero-inner > *:nth-child(6) { animation-delay: 0.6s; }
 
     @keyframes heroReveal {
       0% { opacity: 0; transform: translateY(18px) scale(0.98); }
@@ -1425,11 +1429,10 @@
       }
     }
 
-    // Desplazamiento automático lento y suave
+    // Desplazamiento lento hacia abajo activado únicamente al abrir el sobre
     let autoScrollActive = false;
     let autoScrollRaf = null;
-    let autoScrollTimer = null;
-    const AUTO_SCROLL_SPEED = 0.45;
+    const AUTO_SCROLL_SPEED = 0.42;
 
     function updateAutoScrollButton() {
       const btn = document.getElementById("autoscroll-btn");
@@ -1465,7 +1468,6 @@
 
     function stopAutoScroll() {
       autoScrollActive = false;
-      clearTimeout(autoScrollTimer);
       cancelAnimationFrame(autoScrollRaf);
       updateAutoScrollButton();
     }
@@ -1525,7 +1527,6 @@
       const card = document.getElementById("envelope-card");
       const app = document.getElementById("phone-app");
       const burst = document.getElementById("open-burst");
-      const heroTarget = document.getElementById("inicio-informativo");
 
       window.scrollTo(0, 0);
       screen?.classList.add("opening");
@@ -1543,23 +1544,13 @@
         app?.classList.add("revealed");
         document.body.classList.remove("locked");
 
-        const topBarOffset = document.querySelector(".top-bar")?.offsetHeight || 0;
-        const targetTop = heroTarget ? Math.max(0, heroTarget.offsetTop - topBarOffset) : 0;
-        window.scrollTo({ top: targetTop, behavior: "smooth" });
-
         if (typeof mapInstance !== "undefined" && mapInstance) {
           setTimeout(() => mapInstance.invalidateSize(), 350);
         }
 
-        clearTimeout(autoScrollTimer);
-        autoScrollTimer = setTimeout(() => {
-          if (!document.body.classList.contains("locked")) {
-            startAutoScroll();
-          }
-        }, 2600);
-
+        startAutoScroll();
         isOpeningEnvelope = false;
-      }, 780);
+      }, 1650);
     }
 
     function updateClockAndCountdown() {
