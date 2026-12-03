@@ -67,7 +67,7 @@
       border-right: 1px solid var(--border-line);
     }
 
-    /* Sobre inicial */
+    /* Sobre inicial y animación de apertura */
     #envelope-screen {
       position: fixed;
       inset: 0;
@@ -79,11 +79,17 @@
       justify-content: center;
       padding: 24px 20px;
       text-align: center;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      overflow: hidden;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+    }
+
+    #envelope-screen.opening {
+      background: radial-gradient(circle at 50% 45%, #462634 0%, #170d12 72%, #090607 100%);
     }
 
     #envelope-screen.opened {
       opacity: 0;
+      transform: scale(1.06);
       visibility: hidden;
       pointer-events: none;
     }
@@ -99,6 +105,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       margin-bottom: 10px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .env-title {
@@ -107,6 +114,7 @@
       line-height: 1.2;
       color: var(--text-main);
       margin-bottom: 4px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .env-name {
@@ -116,6 +124,16 @@
       line-height: 1;
       color: var(--accent-soft);
       margin-bottom: 24px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #envelope-screen.opening .env-badge,
+    #envelope-screen.opening .env-title,
+    #envelope-screen.opening .env-name,
+    #envelope-screen.opening .env-cta-group {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
     }
 
     .envelope-card {
@@ -130,8 +148,63 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      perspective: 800px;
+      perspective: 900px;
       margin-bottom: 22px;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease, opacity 0.55s ease;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(45, 25, 34, 0.25) 0%, rgba(16, 9, 13, 0.92) 100%);
+      clip-path: polygon(0 38%, 50% 66%, 100% 38%, 100% 100%, 0 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      height: 142px;
+      border-radius: 12px;
+      background: linear-gradient(165deg, #fcf7f4 0%, #f5d8bc 100%);
+      color: #1d1318;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transform: translateY(0) scale(0.95);
+      opacity: 0.92;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s, opacity 0.45s ease 0.2s;
+      z-index: 1;
+    }
+
+    .envelope-letter-kicker {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7c4d2b;
+      margin-bottom: 2px;
+    }
+
+    .envelope-letter-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.55rem;
+      line-height: 1.05;
+      color: #24141c;
+    }
+
+    .envelope-letter-sub {
+      font-size: 0.72rem;
+      color: #5a3c48;
+      margin-top: 4px;
     }
 
     .envelope-flap {
@@ -139,20 +212,34 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 96px;
-      background: linear-gradient(180deg, rgba(245, 216, 188, 0.16), rgba(0, 0, 0, 0.25));
+      height: 98px;
+      background: linear-gradient(180deg, #3b202c, #221219);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       border-top: 1px solid var(--accent);
       transform-origin: top center;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+
+    .envelope-card.open .envelope-flap {
+      transform: rotateX(178deg);
+      z-index: 0;
+    }
+
+    .envelope-card.open .envelope-letter {
+      transform: translateY(-64px) scale(1.04);
+      opacity: 1;
       z-index: 2;
     }
 
-    .envelope-card.open .envelope-flap { transform: rotateX(175deg); }
+    .envelope-card.open {
+      transform: translateY(28px) scale(1.06);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.78), 0 0 55px rgba(245, 216, 188, 0.45);
+    }
 
     .wax-seal {
       position: relative;
-      z-index: 3;
+      z-index: 4;
       width: 64px;
       height: 64px;
       border-radius: 50%;
@@ -165,6 +252,48 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .envelope-card.open .wax-seal {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+
+    .open-burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10000;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(245, 216, 188, 0.26) 0%, rgba(217, 160, 107, 0.08) 38%, transparent 70%);
+      transition: opacity 0.45s ease;
+    }
+
+    .open-burst.active {
+      opacity: 1;
+      animation: burstPulse 0.95s ease-out forwards;
+    }
+
+    @keyframes burstPulse {
+      0% { opacity: 0; transform: scale(0.75); }
+      35% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0; transform: scale(1.35); }
+    }
+
+    .phone-app.revealed .hero-inner > * {
+      animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .phone-app.revealed .hero-inner > *:nth-child(2) { animation-delay: 0.08s; }
+    .phone-app.revealed .hero-inner > *:nth-child(3) { animation-delay: 0.16s; }
+    .phone-app.revealed .hero-inner > *:nth-child(4) { animation-delay: 0.24s; }
+    .phone-app.revealed .hero-inner > *:nth-child(5) { animation-delay: 0.32s; }
+    .phone-app.revealed .hero-inner > *:nth-child(6) { animation-delay: 0.4s; }
+
+    @keyframes heroReveal {
+      0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .btn-gold {
@@ -215,7 +344,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand-mini {
@@ -811,7 +940,9 @@
   </style>
 </head>
 <body class="locked">
-  <div class="phone-app">
+  <div class="open-burst" id="open-burst"></div>
+
+  <div class="phone-app" id="phone-app">
     <!-- SOBRE INICIAL -->
     <div id="envelope-screen">
       <div class="env-badge" id="welcome-guest">Con todo cariño para ti</div>
@@ -820,13 +951,21 @@
 
       <div class="envelope-card" id="envelope-card" onclick="openInvitation()">
         <div class="envelope-flap"></div>
+        <div class="envelope-letter">
+          <div class="envelope-letter-kicker">Invitación Especial</div>
+          <div class="envelope-letter-title">Valeria Sofía</div>
+          <div class="envelope-letter-sub">19 de diciembre de 2026</div>
+        </div>
+        <div class="envelope-pocket"></div>
         <div class="wax-seal">VS</div>
       </div>
 
-      <button type="button" class="btn-gold" onclick="openInvitation()">Abrir invitación</button>
-      <p style="color: var(--text-muted); font-size: 0.78rem; margin-top: 10px;">
-        Toca el sobre para comenzar esta celebración
-      </p>
+      <div class="env-cta-group">
+        <button type="button" class="btn-gold" onclick="openInvitation()">Abrir invitación</button>
+        <p style="color: var(--text-muted); font-size: 0.78rem; margin-top: 10px;">
+          Toca el sobre para comenzar esta celebración
+        </p>
+      </div>
     </div>
 
     <!-- BARRA SUPERIOR -->
@@ -841,10 +980,11 @@
         <a href="#dinamicas">Preguntas</a>
         <a href="#rsvp">Confirmar</a>
       </div>
+      <button type="button" class="btn-outline" id="autoscroll-btn" onclick="toggleAutoScroll()" style="padding:5px 10px; font-size:0.72rem;">Auto: Off</button>
     </nav>
 
-    <!-- PORTADA -->
-    <header class="hero-mobile">
+    <!-- PORTADA (PÁGINA INFORMATIVA PRINCIPAL) -->
+    <header class="hero-mobile" id="inicio-informativo">
       <canvas id="particles-canvas"></canvas>
       <div class="hero-inner">
         <div class="hero-kicker">Acompáñanos a celebrar</div>
@@ -1223,6 +1363,7 @@
       dateISO: "2026-12-19T17:00:00",
       whatsapp: "5213142478637",
       mp3File: "cancion-xv.mp3",
+      infoPageUrl: "",
       ceremony: {
         title: "Parroquia de Nuestra Señora de Guadalupe",
         address: "Av. Chapultepec Sur 480, Col. Americana, Guadalajara, Jal.",
@@ -1284,12 +1425,78 @@
       }
     }
 
+    // Desplazamiento automático lento y suave
+    let autoScrollActive = false;
+    let autoScrollRaf = null;
+    let autoScrollTimer = null;
+    const AUTO_SCROLL_SPEED = 0.45;
+
+    function updateAutoScrollButton() {
+      const btn = document.getElementById("autoscroll-btn");
+      if (btn) {
+        btn.textContent = autoScrollActive ? "Auto: On" : "Auto: Off";
+      }
+    }
+
+    function stepAutoScroll() {
+      if (!autoScrollActive) return;
+
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        document.body.scrollHeight - window.innerHeight
+      );
+
+      if (window.scrollY >= maxScroll - 2) {
+        stopAutoScroll();
+        return;
+      }
+
+      window.scrollBy(0, AUTO_SCROLL_SPEED);
+      autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+    }
+
+    function startAutoScroll() {
+      if (autoScrollActive) return;
+      autoScrollActive = true;
+      updateAutoScrollButton();
+      cancelAnimationFrame(autoScrollRaf);
+      autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+    }
+
+    function stopAutoScroll() {
+      autoScrollActive = false;
+      clearTimeout(autoScrollTimer);
+      cancelAnimationFrame(autoScrollRaf);
+      updateAutoScrollButton();
+    }
+
+    function toggleAutoScroll() {
+      if (autoScrollActive) {
+        stopAutoScroll();
+      } else {
+        startAutoScroll();
+      }
+    }
+
+    ["touchstart", "wheel"].forEach((evt) => {
+      window.addEventListener(evt, () => {
+        if (autoScrollActive) stopAutoScroll();
+      }, { passive: true });
+    });
+
     function resetStartPosition() {
+      stopAutoScroll();
       window.scrollTo(0, 0);
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
-      document.getElementById("envelope-card")?.classList.remove("open");
-      document.getElementById("envelope-screen")?.classList.remove("opened");
+      const screen = document.getElementById("envelope-screen");
+      const card = document.getElementById("envelope-card");
+      const app = document.getElementById("phone-app");
+      const burst = document.getElementById("open-burst");
+      screen?.classList.remove("opening", "opened");
+      card?.classList.remove("open");
+      app?.classList.remove("revealed");
+      burst?.classList.remove("active");
       document.body.classList.add("locked");
       audioEl.pause();
       audioEl.currentTime = 0;
@@ -1308,15 +1515,51 @@
       }
     })();
 
+    let isOpeningEnvelope = false;
+
     function openInvitation() {
+      if (isOpeningEnvelope) return;
+      isOpeningEnvelope = true;
+
+      const screen = document.getElementById("envelope-screen");
+      const card = document.getElementById("envelope-card");
+      const app = document.getElementById("phone-app");
+      const burst = document.getElementById("open-burst");
+      const heroTarget = document.getElementById("inicio-informativo");
+
       window.scrollTo(0, 0);
-      document.getElementById("envelope-card").classList.add("open");
+      screen?.classList.add("opening");
+      card?.classList.add("open");
+      burst?.classList.add("active");
       startAudioAuto();
+
       setTimeout(() => {
-        document.getElementById("envelope-screen").classList.add("opened");
+        if (EVENT_CONFIG.infoPageUrl && EVENT_CONFIG.infoPageUrl.trim() !== "") {
+          window.location.href = EVENT_CONFIG.infoPageUrl.trim();
+          return;
+        }
+
+        screen?.classList.add("opened");
+        app?.classList.add("revealed");
         document.body.classList.remove("locked");
-        window.scrollTo(0, 0);
-      }, 600);
+
+        const topBarOffset = document.querySelector(".top-bar")?.offsetHeight || 0;
+        const targetTop = heroTarget ? Math.max(0, heroTarget.offsetTop - topBarOffset) : 0;
+        window.scrollTo({ top: targetTop, behavior: "smooth" });
+
+        if (typeof mapInstance !== "undefined" && mapInstance) {
+          setTimeout(() => mapInstance.invalidateSize(), 350);
+        }
+
+        clearTimeout(autoScrollTimer);
+        autoScrollTimer = setTimeout(() => {
+          if (!document.body.classList.contains("locked")) {
+            startAutoScroll();
+          }
+        }, 2600);
+
+        isOpeningEnvelope = false;
+      }, 780);
     }
 
     function updateClockAndCountdown() {
