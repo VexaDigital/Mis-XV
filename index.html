@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg-outer: #070506;
@@ -59,7 +58,7 @@
       border-right: 1px solid var(--border-line);
     }
 
-    /* Pantalla de sobre inicial en móvil */
+    /* Sobre inicial */
     #envelope-screen {
       position: fixed;
       inset: 0;
@@ -163,10 +162,10 @@
       background: linear-gradient(135deg, var(--accent-soft), var(--accent));
       color: #160c10;
       border: none;
-      padding: 13px 22px;
+      padding: 13px 20px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -180,10 +179,10 @@
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-main);
       border: 1px solid var(--border-line);
-      padding: 11px 16px;
+      padding: 10px 15px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -192,12 +191,12 @@
       text-decoration: none;
     }
 
-    /* Barra superior compacta para móvil */
+    /* Barra superior */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 500;
-      background: rgba(17, 11, 14, 0.9);
+      background: rgba(17, 11, 14, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-line);
       padding: 10px 14px;
@@ -209,7 +208,7 @@
 
     .brand-mini {
       font-family: var(--font-display);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--accent-soft);
       letter-spacing: 0.08em;
@@ -218,10 +217,10 @@
 
     .quick-nav {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
     .quick-nav::-webkit-scrollbar { display: none; }
@@ -230,18 +229,18 @@
       color: var(--text-muted);
       text-decoration: none;
       white-space: nowrap;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.04);
     }
 
-    /* Portada móvil elegante */
+    /* Portada */
     .hero-mobile {
       position: relative;
-      padding: 44px 18px 34px;
+      padding: 42px 18px 32px;
       text-align: center;
       background:
-        linear-gradient(180deg, rgba(17, 11, 14, 0.55) 0%, rgba(17, 11, 14, 0.95) 100%),
+        linear-gradient(180deg, rgba(17, 11, 14, 0.58) 0%, rgba(17, 11, 14, 0.96) 100%),
         url('https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
       border-bottom: 1px solid var(--border-line);
       overflow: hidden;
@@ -281,9 +280,33 @@
 
     .hero-quote {
       font-family: var(--font-serif);
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       color: var(--accent-soft);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+    }
+
+    .music-bar {
+      background: rgba(29, 19, 24, 0.9);
+      border: 1px solid var(--border-line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .music-meta strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--accent-soft);
+    }
+
+    .music-meta span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
     }
 
     .clock-pill {
@@ -294,16 +317,16 @@
       border: 1px solid var(--border-line);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--accent-soft);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .countdown-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .cd-cell {
@@ -332,18 +355,18 @@
     .hero-btns {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    /* Secciones en columna móvil */
+    /* Secciones */
     .sec {
-      padding: 36px 16px;
+      padding: 34px 16px;
       border-bottom: 1px solid var(--border-line);
     }
 
     .sec-header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .sec-tag {
@@ -357,12 +380,12 @@
 
     .sec-title {
       font-family: var(--font-display);
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       color: var(--text-main);
     }
 
     .sec-sub {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -379,14 +402,22 @@
 
     .box-label {
       font-family: var(--font-display);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--accent-soft);
+      margin-bottom: 8px;
+    }
+
+    .love-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--text-main);
       margin-bottom: 8px;
     }
 
     .person-txt {
       font-family: var(--font-serif);
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 600;
     }
 
@@ -394,7 +425,7 @@
       display: inline-block;
       background: var(--accent-glow);
       color: var(--accent-soft);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
@@ -402,7 +433,7 @@
     }
 
     #event-map {
-      height: 250px;
+      height: 245px;
       width: 100%;
       border-radius: 16px;
       border: 1px solid var(--border-line);
@@ -410,14 +441,14 @@
       z-index: 1;
     }
 
-    /* Galería de XV años */
+    /* Galería */
     .filter-row {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .filter-row::-webkit-scrollbar { display: none; }
@@ -480,26 +511,58 @@
       color: var(--accent-soft);
     }
 
-    /* Lightbox */
-    #lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      z-index: 3000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+    /* Paleta de vestimenta */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
     }
 
-    #lightbox.active { display: flex; }
+    .swatch-item {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
 
-    #lightbox img {
-      max-width: 95vw;
-      max-height: 85vh;
+    .swatch-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin: 0 auto 5px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .swatch-name {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    /* Datos bancarios específicos */
+    .bank-rows {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-line);
       border-radius: 14px;
-      border: 1px solid var(--accent);
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
     }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .bank-row:last-child { border-bottom: none; }
+
+    .bank-key { color: var(--text-muted); }
+    .bank-val { font-weight: 700; text-align: right; color: var(--accent-soft); }
 
     /* Preguntas */
     .q-choice {
@@ -543,10 +606,9 @@
       border-radius: 12px;
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid var(--border-line);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    /* Inputs y QR */
     input, select, textarea {
       width: 100%;
       padding: 11px 13px;
@@ -559,24 +621,37 @@
       margin-bottom: 10px;
     }
 
-    .qr-card {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px dashed var(--accent);
-      background: rgba(0, 0, 0, 0.3);
-      text-align: center;
+    .sent-notice {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(87, 196, 155, 0.14);
+      border: 1px solid rgba(87, 196, 155, 0.45);
+      font-size: 0.84rem;
       display: none;
     }
 
-    .qr-card.show { display: block; }
+    .sent-notice.show { display: block; }
 
-    #qrcode-box {
-      background: #ffffff;
-      padding: 8px;
-      border-radius: 10px;
-      display: inline-block;
-      margin: 10px 0;
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    #lightbox.active { display: flex; }
+
+    #lightbox img {
+      max-width: 95vw;
+      max-height: 85vh;
+      border-radius: 14px;
+      border: 1px solid var(--accent);
     }
 
     /* Publicidad Vexa Digital al final */
@@ -697,11 +772,11 @@
 </head>
 <body class="locked">
   <div class="phone-app">
-    <!-- SOBRE INICIAL MÓVIL -->
+    <!-- SOBRE INICIAL -->
     <div id="envelope-screen">
-      <div class="env-badge" id="welcome-guest">Invitación especial</div>
+      <div class="env-badge" id="welcome-guest">Con todo cariño para ti</div>
       <div class="env-title">Mis XV Años</div>
-      <div class="env-name" id="env-quinceanera">Valeria Sofía</div>
+      <div class="env-name">Valeria Sofía</div>
 
       <div class="envelope-card" id="envelope-card" onclick="openInvitation()">
         <div class="envelope-flap"></div>
@@ -710,30 +785,40 @@
 
       <button type="button" class="btn-gold" onclick="openInvitation()">Abrir invitación</button>
       <p style="color: var(--text-muted); font-size: 0.78rem; margin-top: 10px;">
-        Toca el sobre para ver todos los detalles
+        Toca el sobre para comenzar esta celebración
       </p>
     </div>
 
-    <!-- BARRA SUPERIOR MÓVIL -->
+    <!-- BARRA SUPERIOR -->
     <nav class="top-bar">
       <div class="brand-mini">MIS XV · VALERIA</div>
       <div class="quick-nav">
+        <a href="#mensaje-lindo">Mensaje</a>
         <a href="#familia">Familia</a>
         <a href="#ubicacion">Lugar</a>
-        <a href="#itinerario">Horario</a>
         <a href="#galeria">Fotos</a>
+        <a href="#detalles">Vestimenta y Regalos</a>
         <a href="#dinamicas">Preguntas</a>
         <a href="#rsvp">Confirmar</a>
       </div>
     </nav>
 
-    <!-- PORTADA MÓVIL -->
+    <!-- PORTADA -->
     <header class="hero-mobile">
       <canvas id="particles-canvas"></canvas>
       <div class="hero-inner">
         <div class="hero-kicker">Acompáñanos a celebrar</div>
         <h1 class="hero-title-name">Valeria Sofía</h1>
-        <p class="hero-quote">“Hoy comienza una etapa llena de sueños, alegría y recuerdos inolvidables.”</p>
+        <p class="hero-quote">“De niña a mujer, con el corazón lleno de gratitud y sueños por cumplir.”</p>
+
+        <div class="music-bar">
+          <div class="music-meta">
+            <strong>♪ Canción especial de XV años</strong>
+            <span id="music-status">Sube tu archivo cancion-xv.mp3 al repo</span>
+          </div>
+          <button type="button" class="btn-outline" id="music-btn" onclick="toggleAudio()">Reproducir</button>
+        </div>
+        <audio id="bg-audio" loop preload="metadata"></audio>
 
         <div class="clock-pill">
           <span>Hora:</span>
@@ -750,11 +835,28 @@
         </div>
 
         <div class="hero-btns">
-          <a href="#rsvp" class="btn-gold">Confirmar asistencia por WhatsApp</a>
+          <a href="#rsvp" class="btn-gold">Ir a confirmar asistencia</a>
           <button type="button" class="btn-outline" onclick="downloadICS()">Guardar fecha en calendario (.ics)</button>
         </div>
       </div>
     </header>
+
+    <!-- MENSAJES LINDOS -->
+    <section class="sec" id="mensaje-lindo">
+      <div class="sec-header">
+        <div class="sec-tag">Desde mi corazón</div>
+        <h2 class="sec-title">Un mensaje para ti</h2>
+      </div>
+
+      <div class="box">
+        <p class="love-note">
+          “Hoy miro atrás y agradezco cada abrazo, cada consejo y cada sonrisa que me ayudó a llegar hasta aquí. Celebrar mis quince años rodeada de las personas que amo es el mejor regalo.”
+        </p>
+        <p style="font-size:0.85rem; color:var(--text-muted);">
+          Gracias por ser parte de mi historia y por acompañarme a recibir esta nueva etapa con tanta alegría. ¡Te espero con mucho cariño!
+        </p>
+      </div>
+    </section>
 
     <!-- PADRES Y PADRINOS -->
     <section class="sec" id="familia">
@@ -767,12 +869,14 @@
         <div class="box-label">Mis padres</div>
         <div class="person-txt">Carlos Mendoza Rivera</div>
         <div class="person-txt">Patricia Ortega Salinas</div>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">Por su amor, guía y apoyo en cada paso.</p>
       </div>
 
       <div class="box" style="text-align:center;">
         <div class="box-label">Mis padrinos</div>
         <div class="person-txt">Ricardo Mendoza Rivera</div>
         <div class="person-txt">Alejandra Castillo Vega</div>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">Por acompañarme en este día tan especial.</p>
       </div>
     </section>
 
@@ -784,7 +888,7 @@
       </div>
 
       <div class="box">
-        <div class="time-chip">17:00 hrs · Ceremonia</div>
+        <div class="time-chip">17:00 hrs · Ceremonia Religiosa</div>
         <h3 style="font-size:1.05rem; margin-bottom:4px;">Parroquia de Nuestra Señora de Guadalupe</h3>
         <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Av. Chapultepec Sur 480, Col. Americana, Guadalajara, Jal.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -795,7 +899,7 @@
       </div>
 
       <div class="box">
-        <div class="time-chip">19:30 hrs · Recepción</div>
+        <div class="time-chip">19:30 hrs · Recepción y Fiesta</div>
         <h3 style="font-size:1.05rem; margin-bottom:4px;">Hacienda Jardín Las Rosas</h3>
         <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Prol. López Mateos Sur 2450, Zapopan, Jal.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -818,28 +922,28 @@
       <div class="box">
         <div class="time-chip">17:00 hrs</div>
         <h3 style="font-size:1rem; margin-bottom:4px;">Misa de Acción de Gracias</h3>
-        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Agradecemos este paso tan especial.</p>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Te pedimos llegar 15 minutos antes para tomar lugar.</p>
         <button type="button" class="btn-outline" onclick="setReminder('Misa de Acción de Gracias', '17:00 hrs')">Recordarme</button>
       </div>
 
       <div class="box">
         <div class="time-chip">19:30 hrs</div>
-        <h3 style="font-size:1rem; margin-bottom:4px;">Recepción y Brindis</h3>
-        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Bienvenida a invitados en el salón/jardín.</p>
+        <h3 style="font-size:1rem; margin-bottom:4px;">Recepción y Brindis de Bienvenida</h3>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Comenzamos la celebración con todos nuestros invitados.</p>
         <button type="button" class="btn-outline" onclick="setReminder('Recepción y Brindis', '19:30 hrs')">Recordarme</button>
       </div>
 
       <div class="box">
         <div class="time-chip">20:45 hrs</div>
         <h3 style="font-size:1rem; margin-bottom:4px;">Vals y Baile Sorpresa</h3>
-        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">El momento principal de la noche.</p>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Un momento muy especial preparado con ilusión.</p>
         <button type="button" class="btn-outline" onclick="setReminder('Vals y Baile Sorpresa', '20:45 hrs')">Recordarme</button>
       </div>
 
       <div class="box">
         <div class="time-chip">21:30 hrs</div>
         <h3 style="font-size:1rem; margin-bottom:4px;">Cena, Pastel y Fiesta</h3>
-        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Música, brindis y celebración.</p>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">A disfrutar la noche, la música y el baile.</p>
         <button type="button" class="btn-outline" onclick="setReminder('Cena, Pastel y Fiesta', '21:30 hrs')">Recordarme</button>
       </div>
     </section>
@@ -848,7 +952,7 @@
     <section class="sec" id="galeria">
       <div class="sec-header">
         <div class="sec-tag">Galería de XV Años</div>
-        <h2 class="sec-title">Fotos y estilo</h2>
+        <h2 class="sec-title">Fotos y momentos</h2>
       </div>
 
       <div class="filter-row">
@@ -861,37 +965,98 @@
       <div class="photos-2col" id="gallery-grid"></div>
     </section>
 
-    <!-- VESTIMENTA Y REGALOS -->
+    <!-- VESTIMENTA CON PALETA + REGALOS BANCARIOS + RECOMENDACIONES -->
     <section class="sec" id="detalles">
       <div class="box">
-        <div class="box-label">Código de vestimenta</div>
-        <p style="font-family:var(--font-serif); font-size:1.3rem; margin-bottom:6px;">Etiqueta / Formal de Noche</p>
-        <p style="font-size:0.85rem; color:var(--text-muted);">
-          Traje formal o vestido de noche. Favor de reservar el tono principal de la festejada.
+        <div class="box-label">Código de vestimenta y paleta</div>
+        <p style="font-family:var(--font-serif); font-size:1.3rem; margin-bottom:4px;">Formal / Etiqueta de Noche</p>
+        <p style="font-size:0.84rem; color:var(--text-muted);">
+          Damas: vestido largo o cocktail elegante. Caballeros: traje formal. Tonos sugeridos:
+        </p>
+
+        <div class="palette-grid">
+          <div class="swatch-item">
+            <div class="swatch-dot" style="background:#d9a06b;"></div>
+            <div class="swatch-name">Dorado suave</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-dot" style="background:#f5d8bc;"></div>
+            <div class="swatch-name">Champagne</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-dot" style="background:#6e2639;"></div>
+            <div class="swatch-name">Vino / Marsala</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-dot" style="background:#241922;"></div>
+            <div class="swatch-name">Negro noche</div>
+          </div>
+        </div>
+
+        <p style="font-size:0.78rem; color:var(--accent-soft);">
+          * Favor de evitar vestir completamente de blanco o en el tono exclusivo del vestido de la quinceañera.
         </p>
       </div>
 
       <div class="box">
-        <div class="box-label">Lluvia de sobres / Transferencia</div>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">
-          CLABE interbancaria BBVA:
+        <div class="box-label">Regalos y transferencia bancaria</div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
+          Lo más importante para nosotros es tu presencia. Si deseas hacer un detalle por transferencia, aquí tienes los datos exactos:
         </p>
-        <div style="background:rgba(0,0,0,0.3); padding:12px; border-radius:12px; margin-bottom:10px;">
-          <strong id="clabe-text" style="letter-spacing:0.06em; font-size:0.92rem;">012 320 01584920148 3</strong>
+
+        <div class="bank-rows">
+          <div class="bank-row">
+            <span class="bank-key">Banco:</span>
+            <span class="bank-val">BBVA México</span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-key">Titular:</span>
+            <span class="bank-val">Patricia Ortega Salinas</span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-key">CLABE:</span>
+            <span class="bank-val" id="clabe-value">012 320 01584920148 3</span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-key">Cuenta:</span>
+            <span class="bank-val">0158492014</span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-key">Concepto:</span>
+            <span class="bank-val" id="concept-value">XV Valeria Sofía</span>
+          </div>
         </div>
-        <button type="button" class="btn-gold" style="width:100%;" onclick="copyClabe()">Copiar CLABE</button>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-gold" style="flex:1;" onclick="copyText('clabe-value', 'CLABE')">Copiar CLABE</button>
+          <button type="button" class="btn-outline" style="flex:1;" onclick="copyText('concept-value', 'Concepto')">Copiar concepto</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-label">Detalles importantes para tu visita</div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:6px;">
+          • <strong>Estacionamiento:</strong> Contamos con valet parking / estacionamiento en la recepción.
+        </p>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:6px;">
+          • <strong>Confirmación:</strong> Confirma tu asistencia lo antes posible para apartar tu lugar.
+        </p>
+        <p style="font-size:0.84rem; color:var(--text-muted);">
+          • <strong>Acompañantes:</strong> Indica en la confirmación cuántas personas asistirán contigo.
+        </p>
       </div>
     </section>
 
     <!-- PREGUNTAS CON PUNTUACIÓN -->
     <section class="sec" id="dinamicas">
       <div class="sec-header">
-        <div class="sec-tag">Dinámicas</div>
+        <div class="sec-tag">Dinámica</div>
         <h2 class="sec-title">Preguntas de los XV años</h2>
+        <p class="sec-sub">Contesta las preguntas, pulsa “Ya terminé de contestar” y tu puntuación se incluirá en tu WhatsApp.</p>
       </div>
 
       <div class="box">
-        <div class="box-label">Responde y suma puntos</div>
+        <div class="box-label">¿Cuánto conoces a Valeria Sofía?</div>
         <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;" id="quiz-progress">Pregunta 1 de 3</div>
         <p id="quiz-question" style="font-weight:600; font-size:0.95rem; margin-bottom:12px;"></p>
         <div id="quiz-options"></div>
@@ -911,20 +1076,20 @@
       </div>
     </section>
 
-    <!-- CONFIRMACIÓN ÚNICAMENTE POR WHATSAPP -->
+    <!-- CONFIRMACIÓN HASTA EL FINAL — ÚNICAMENTE POR WHATSAPP, SIN QR -->
     <section class="sec" id="rsvp">
       <div class="sec-header">
-        <div class="sec-tag">Confirmación por WhatsApp</div>
-        <h2 class="sec-title">Confirma tu asistencia y pase QR</h2>
-        <p class="sec-sub">Se envía únicamente por WhatsApp con tu nombre, asistencia, personas, puntuación de preguntas y mensaje.</p>
+        <div class="sec-tag">Confirmación final</div>
+        <h2 class="sec-title">Confirma tu asistencia por WhatsApp</h2>
+        <p class="sec-sub">Llena tus datos y envía tu confirmación directamente por WhatsApp con tu puntuación, nombres, personas y mensaje.</p>
       </div>
 
       <div class="box">
         <form onsubmit="handleRSVPWhatsAppOnly(event)">
-          <input type="text" id="rsvp-name" placeholder="Nombre completo" required />
+          <input type="text" id="rsvp-name" placeholder="Tu nombre completo (y acompañantes si aplica)" required />
           <select id="rsvp-status">
-            <option value="Sí, ahí estaré">Sí, ahí estaré</option>
-            <option value="No podré asistir">No podré asistir</option>
+            <option value="Sí, ahí estaré con mucho gusto">Sí, ahí estaré con mucho gusto</option>
+            <option value="No podré asistir, les mando un abrazo">No podré asistir, les mando un abrazo</option>
           </select>
           <select id="rsvp-guests">
             <option value="1 persona">1 persona</option>
@@ -933,20 +1098,18 @@
             <option value="4 personas">4 personas</option>
             <option value="5 personas">5 personas</option>
           </select>
-          <input type="text" id="rsvp-diet" placeholder="Restricción alimentaria (opcional)" />
-          <input type="text" id="rsvp-note" placeholder="Mensaje adicional (opcional)" />
+          <input type="text" id="rsvp-diet" placeholder="Restricción alimentaria o alergia (opcional)" />
+          <textarea id="rsvp-note" rows="3" placeholder="Escribe un mensaje bonito para Valeria Sofía y su familia..."></textarea>
 
           <div class="score-box" style="margin-bottom:12px;">
             Puntuación de preguntas incluida: <strong id="rsvp-score-preview">Sin finalizar (0/3)</strong>
           </div>
 
-          <button type="submit" class="btn-gold" style="width:100%;">Enviar confirmación por WhatsApp y ver QR</button>
+          <button type="submit" class="btn-gold" style="width:100%;">Enviar confirmación por WhatsApp</button>
         </form>
 
-        <div class="qr-card" id="qr-card">
-          <div style="font-family:var(--font-display); font-size:0.95rem; color:var(--accent-soft);">PASE DIGITAL DE INVITADO</div>
-          <p id="pass-summary" style="font-size:0.86rem; margin-top:6px;"></p>
-          <div id="qrcode-box"></div>
+        <div class="sent-notice" id="sent-notice">
+          ¡Listo! Se abrió WhatsApp con tu confirmación completa y tu puntuación de preguntas.
         </div>
       </div>
     </section>
@@ -965,7 +1128,7 @@
 
         <h3 class="vexa-h3">¿QUIERES UN MENÚ WEB ASÍ PARA TU NEGOCIO?</h3>
         <p class="vexa-p">
-          Llevamos tu marca y tus celebraciones a otro nivel con sitios rápidos, listos para celular, mapas, botones directos y código QR.
+          Llevamos tu marca y tus celebraciones a otro nivel con sitios rápidos, listos para celular, mapas y botones directos a WhatsApp.
         </p>
 
         <div class="vexa-grid">
@@ -975,7 +1138,7 @@
           </div>
           <div class="vexa-item">
             <strong>Invitaciones de XV</strong>
-            <span>Cuenta regresiva, mapas y RSVP</span>
+            <span>Cuenta regresiva, mapas y confirmación</span>
           </div>
           <div class="vexa-item">
             <strong>Bodas</strong>
@@ -1011,7 +1174,6 @@
   </div>
 
   <script>
-    // Siempre iniciar al principio y con el sobre listo al abrir/recargar
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
@@ -1032,6 +1194,7 @@
       name: "Valeria Sofía",
       dateISO: "2026-12-19T17:00:00",
       whatsapp: "5213142478637",
+      mp3File: "cancion-xv.mp3", // Coloca aquí el nombre de tu archivo .mp3 subido al repositorio
       ceremony: {
         title: "Parroquia de Nuestra Señora de Guadalupe",
         address: "Av. Chapultepec Sur 480, Col. Americana, Guadalajara, Jal.",
@@ -1045,6 +1208,35 @@
         lng: -103.4182
       }
     };
+
+    // Audio MP3 local subido al repositorio
+    const audioEl = document.getElementById("bg-audio");
+    const musicBtn = document.getElementById("music-btn");
+    const musicStatus = document.getElementById("music-status");
+    audioEl.src = EVENT_CONFIG.mp3File;
+
+    audioEl.addEventListener("loadedmetadata", () => {
+      musicStatus.textContent = EVENT_CONFIG.mp3File;
+    });
+
+    audioEl.addEventListener("error", () => {
+      musicStatus.textContent = `Sube "${EVENT_CONFIG.mp3File}" junto a index.html`;
+    });
+
+    function toggleAudio() {
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          musicBtn.textContent = "Pausar";
+          musicStatus.textContent = `Reproduciendo: ${EVENT_CONFIG.mp3File}`;
+        }).catch(() => {
+          alert(`Asegúrate de subir el archivo "${EVENT_CONFIG.mp3File}" a la misma carpeta que index.html.`);
+        });
+      } else {
+        audioEl.pause();
+        musicBtn.textContent = "Reproducir";
+        musicStatus.textContent = "Música en pausa";
+      }
+    }
 
     (function initGuest() {
       const guest = new URLSearchParams(window.location.search).get("para");
@@ -1193,26 +1385,26 @@
     }
     renderGallery();
 
-    function copyClabe() {
-      const clabe = document.getElementById("clabe-text").textContent.trim();
-      navigator.clipboard?.writeText(clabe);
-      alert("CLABE copiada: " + clabe);
+    function copyText(elementId, label) {
+      const txt = document.getElementById(elementId).textContent.trim();
+      navigator.clipboard?.writeText(txt);
+      alert(`${label} copiado: ${txt}`);
     }
 
     const QUIZ = [
       {
-        q: "¿Cuál es el plan favorito de la festejada?",
-        options: ["Salir por café y tomar fotos", "Ir a dormir temprano", "Jugar boliche toda la noche"],
+        q: "¿Cuál es uno de los planes favoritos de Valeria Sofía?",
+        options: ["Salir por café y tomar fotos bonitas", "Ir a dormir a las 7 pm", "Jugar boliche toda la noche"],
         ans: 0
       },
       {
-        q: "¿Qué momento espera con más emoción?",
-        options: ["El vals y el baile sorpresa", "Que termine la música", "Recoger las sillas"],
+        q: "¿Qué momento espera con más emoción en la fiesta?",
+        options: ["El vals y el baile sorpresa", "Que apaguen la música temprano", "Recoger las mesas"],
         ans: 0
       },
       {
-        q: "¿Qué no puede faltar en la celebración?",
-        options: ["Buena música y todos en la pista", "Apagar las luces a las 7 pm", "Irnos sin pastel"],
+        q: "¿Qué hace que esta celebración sea inolvidable?",
+        options: ["Compartir con familia y amigos queridos", "Irnos sin pastel", "Quedarnos en silencio"],
         ans: 0
       }
     ];
@@ -1294,29 +1486,17 @@
       const diet = document.getElementById("rsvp-diet").value.trim();
       const note = document.getElementById("rsvp-note").value.trim();
 
-      const card = document.getElementById("qr-card");
-      card.classList.add("show");
-      document.getElementById("pass-summary").innerHTML =
-        `<strong>${name}</strong> · ${status} · ${guests}<br>Preguntas: <strong>${scoreTextForWA}</strong>`;
-
-      const qrBox = document.getElementById("qrcode-box");
-      qrBox.innerHTML = "";
-      new QRCode(qrBox, {
-        text: `${name} | ${status} | ${guests} | Preguntas: ${scoreTextForWA}`,
-        width: 128,
-        height: 128
-      });
-
       const lines = [
         `¡Hola! Confirmo asistencia para los XV Años de ${EVENT_CONFIG.name}:`,
-        `• Nombre: ${name}`,
+        `• Nombre(s): ${name}`,
         `• Asistencia: ${status}`,
-        `• Personas: ${guests}`,
+        `• Cantidad de personas: ${guests}`,
         `• Puntuación de preguntas: ${scoreTextForWA}`
       ];
       if (diet) lines.push(`• Restricción alimentaria: ${diet}`);
       if (note) lines.push(`• Mensaje: ${note}`);
 
+      document.getElementById("sent-notice").classList.add("show");
       const waUrl = `https://wa.me/${EVENT_CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(waUrl, "_blank", "noopener");
     }
