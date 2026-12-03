@@ -17,7 +17,7 @@
       --bg-card-2: #26181f;
       --accent: #d9a06b;
       --accent-soft: #f5d8bc;
-      --accent-glow: rgba(217, 160, 107, 0.25);
+      --accent-glow: rgba(217, 160, 107, 0.28);
       --text-main: #fcf7f4;
       --text-muted: #c9b7b0;
       --border-line: rgba(245, 216, 188, 0.16);
@@ -63,7 +63,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at 50% 22%, #2a1820 0%, #120b0e 68%, #090607 100%);
+      background: radial-gradient(circle at 50% 22%, #2c1821 0%, #120b0e 68%, #090607 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -84,7 +84,7 @@
       padding: 5px 14px;
       border-radius: 999px;
       border: 1px solid var(--border-line);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--accent-soft);
       font-size: 0.72rem;
       letter-spacing: 0.16em;
@@ -94,16 +94,16 @@
 
     .env-title {
       font-family: var(--font-display);
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       line-height: 1.2;
       color: var(--text-main);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .env-name {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 2.5rem;
+      font-size: 2.55rem;
       line-height: 1;
       color: var(--accent-soft);
       margin-bottom: 24px;
@@ -112,11 +112,11 @@
     .envelope-card {
       position: relative;
       width: 280px;
-      height: 185px;
+      height: 184px;
       border-radius: 18px;
-      background: linear-gradient(155deg, #2b1921, #190f14);
+      background: linear-gradient(155deg, #2d1922, #180e13);
       border: 1px solid var(--accent);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 32px var(--accent-glow);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68), 0 0 34px var(--accent-glow);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -131,7 +131,7 @@
       left: 0;
       right: 0;
       height: 96px;
-      background: linear-gradient(180deg, rgba(245, 216, 188, 0.14), rgba(0, 0, 0, 0.25));
+      background: linear-gradient(180deg, rgba(245, 216, 188, 0.16), rgba(0, 0, 0, 0.25));
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       border-top: 1px solid var(--accent);
       transform-origin: top center;
@@ -165,24 +165,27 @@
       padding: 13px 20px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       text-decoration: none;
-      box-shadow: 0 8px 24px var(--accent-glow);
+      box-shadow: 0 10px 26px var(--accent-glow);
+      transition: transform 0.2s ease;
     }
 
+    .btn-gold:active { transform: scale(0.98); }
+
     .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--text-main);
       border: 1px solid var(--border-line);
-      padding: 10px 15px;
+      padding: 9px 14px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -203,12 +206,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .brand-mini {
       font-family: var(--font-display);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--accent-soft);
       letter-spacing: 0.08em;
@@ -217,10 +220,10 @@
 
     .quick-nav {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
       scrollbar-width: none;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
 
     .quick-nav::-webkit-scrollbar { display: none; }
@@ -229,19 +232,25 @@
       color: var(--text-muted);
       text-decoration: none;
       white-space: nowrap;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
     }
 
-    /* Portada */
+    .quick-nav a:hover {
+      color: var(--accent-soft);
+      border-color: var(--border-line);
+    }
+
+    /* Portada mejorada */
     .hero-mobile {
       position: relative;
-      padding: 42px 18px 32px;
+      padding: 40px 18px 34px;
       text-align: center;
       background:
-        linear-gradient(180deg, rgba(17, 11, 14, 0.58) 0%, rgba(17, 11, 14, 0.96) 100%),
-        url('https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+        linear-gradient(180deg, rgba(17, 11, 14, 0.45) 0%, rgba(17, 11, 14, 0.88) 62%, #110b0e 100%),
+        url('https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=80') center 22%/cover no-repeat;
       border-bottom: 1px solid var(--border-line);
       overflow: hidden;
     }
@@ -260,36 +269,43 @@
     }
 
     .hero-kicker {
-      font-size: 0.74rem;
+      display: inline-block;
+      background: rgba(17, 11, 14, 0.68);
+      border: 1px solid var(--border-line);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.18em;
       color: var(--accent-soft);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
       font-weight: 600;
     }
 
     .hero-title-name {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 3.4rem;
-      line-height: 0.98;
+      font-size: 3.55rem;
+      line-height: 0.96;
       color: var(--text-main);
       margin-bottom: 10px;
-      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
     }
 
     .hero-quote {
       font-family: var(--font-serif);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--accent-soft);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
     }
 
     .music-bar {
-      background: rgba(29, 19, 24, 0.9);
+      background: rgba(29, 19, 24, 0.92);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border-line);
-      border-radius: 14px;
-      padding: 10px 12px;
+      border-radius: 16px;
+      padding: 11px 13px;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
@@ -298,14 +314,35 @@
       text-align: left;
     }
 
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      margin-right: 6px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--accent-soft);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .music-bar.playing .eq-bars span:nth-child(1) { height: 11px; }
+    .music-bar.playing .eq-bars span:nth-child(2) { height: 7px; }
+    .music-bar.playing .eq-bars span:nth-child(3) { height: 12px; }
+
     .music-meta strong {
-      display: block;
-      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      font-size: 0.83rem;
       color: var(--accent-soft);
     }
 
     .music-meta span {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
     }
 
@@ -313,7 +350,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.52);
       border: 1px solid var(--border-line);
       padding: 6px 14px;
       border-radius: 999px;
@@ -326,11 +363,11 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .cd-cell {
-      background: rgba(29, 19, 24, 0.88);
+      background: rgba(29, 19, 24, 0.9);
       border: 1px solid var(--border-line);
       border-radius: 14px;
       padding: 10px 6px;
@@ -350,12 +387,6 @@
       letter-spacing: 0.08em;
       color: var(--text-muted);
       margin-top: 2px;
-    }
-
-    .hero-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
     }
 
     /* Secciones */
@@ -797,7 +828,7 @@
         <a href="#familia">Familia</a>
         <a href="#ubicacion">Lugar</a>
         <a href="#galeria">Fotos</a>
-        <a href="#detalles">Vestimenta y Regalos</a>
+        <a href="#detalles">Vestimenta</a>
         <a href="#dinamicas">Preguntas</a>
         <a href="#rsvp">Confirmar</a>
       </div>
@@ -811,14 +842,17 @@
         <h1 class="hero-title-name">Valeria Sofía</h1>
         <p class="hero-quote">“De niña a mujer, con el corazón lleno de gratitud y sueños por cumplir.”</p>
 
-        <div class="music-bar">
+        <div class="music-bar" id="music-bar">
           <div class="music-meta">
-            <strong>♪ Canción especial de XV años</strong>
-            <span id="music-status">Sube tu archivo cancion-xv.mp3 al repo</span>
+            <strong>
+              <span class="eq-bars"><span></span><span></span><span></span></span>
+              Canción especial de XV años
+            </strong>
+            <span id="music-status">Listo para sonar al abrir el sobre</span>
           </div>
-          <button type="button" class="btn-outline" id="music-btn" onclick="toggleAudio()">Reproducir</button>
+          <button type="button" class="btn-outline" id="music-btn" onclick="toggleAudio()">Pausar</button>
         </div>
-        <audio id="bg-audio" loop preload="metadata"></audio>
+        <audio id="bg-audio" loop preload="auto"></audio>
 
         <div class="clock-pill">
           <span>Hora:</span>
@@ -834,10 +868,7 @@
           <div class="cd-cell"><div class="cd-val" id="cd-secs">00</div><div class="cd-lbl">Seg</div></div>
         </div>
 
-        <div class="hero-btns">
-          <a href="#rsvp" class="btn-gold">Ir a confirmar asistencia</a>
-          <button type="button" class="btn-outline" onclick="downloadICS()">Guardar fecha en calendario (.ics)</button>
-        </div>
+        <button type="button" class="btn-gold" style="width:100%;" onclick="downloadICS()">Agregar a mi calendario</button>
       </div>
     </header>
 
@@ -1036,10 +1067,10 @@
       <div class="box">
         <div class="box-label">Detalles importantes para tu visita</div>
         <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:6px;">
-          • <strong>Estacionamiento:</strong> Contamos con valet parking / estacionamiento en la recepción.
+          • <strong>Estacionamiento:</strong> Contamos con estacionamiento / valet en la recepción.
         </p>
         <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:6px;">
-          • <strong>Confirmación:</strong> Confirma tu asistencia lo antes posible para apartar tu lugar.
+          • <strong>Puntualidad:</strong> Te agradecemos llegar con anticipación a la ceremonia.
         </p>
         <p style="font-size:0.84rem; color:var(--text-muted);">
           • <strong>Acompañantes:</strong> Indica en la confirmación cuántas personas asistirán contigo.
@@ -1178,23 +1209,11 @@
       history.scrollRestoration = "manual";
     }
 
-    function resetStartPosition() {
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-      document.getElementById("envelope-card")?.classList.remove("open");
-      document.getElementById("envelope-screen")?.classList.remove("opened");
-      document.body.classList.add("locked");
-    }
-
-    window.addEventListener("DOMContentLoaded", resetStartPosition);
-    window.addEventListener("pageshow", resetStartPosition);
-
     const EVENT_CONFIG = {
       name: "Valeria Sofía",
       dateISO: "2026-12-19T17:00:00",
       whatsapp: "5213142478637",
-      mp3File: "cancion-xv.mp3", // Coloca aquí el nombre de tu archivo .mp3 subido al repositorio
+      mp3File: "cancion-xv.mp3",
       ceremony: {
         title: "Parroquia de Nuestra Señora de Guadalupe",
         address: "Av. Chapultepec Sur 480, Col. Americana, Guadalajara, Jal.",
@@ -1209,34 +1228,68 @@
       }
     };
 
-    // Audio MP3 local subido al repositorio
     const audioEl = document.getElementById("bg-audio");
     const musicBtn = document.getElementById("music-btn");
     const musicStatus = document.getElementById("music-status");
+    const musicBar = document.getElementById("music-bar");
     audioEl.src = EVENT_CONFIG.mp3File;
 
     audioEl.addEventListener("loadedmetadata", () => {
-      musicStatus.textContent = EVENT_CONFIG.mp3File;
+      if (audioEl.paused) {
+        musicStatus.textContent = EVENT_CONFIG.mp3File;
+      }
     });
 
     audioEl.addEventListener("error", () => {
-      musicStatus.textContent = `Sube "${EVENT_CONFIG.mp3File}" junto a index.html`;
+      musicStatus.textContent = `Revisa "${EVENT_CONFIG.mp3File}" en el repo`;
+      musicBtn.textContent = "Reproducir";
+      musicBar.classList.remove("playing");
     });
+
+    function startAudioAuto() {
+      audioEl.play().then(() => {
+        musicBtn.textContent = "Pausar";
+        musicStatus.textContent = `Reproduciendo: ${EVENT_CONFIG.mp3File}`;
+        musicBar.classList.add("playing");
+      }).catch(() => {
+        musicBtn.textContent = "Reproducir";
+        musicStatus.textContent = "Toca Reproducir para activar la canción";
+        musicBar.classList.remove("playing");
+      });
+    }
 
     function toggleAudio() {
       if (audioEl.paused) {
         audioEl.play().then(() => {
           musicBtn.textContent = "Pausar";
           musicStatus.textContent = `Reproduciendo: ${EVENT_CONFIG.mp3File}`;
+          musicBar.classList.add("playing");
         }).catch(() => {
-          alert(`Asegúrate de subir el archivo "${EVENT_CONFIG.mp3File}" a la misma carpeta que index.html.`);
+          alert(`No se pudo reproducir "${EVENT_CONFIG.mp3File}". Verifica que el archivo exista en el repositorio.`);
         });
       } else {
         audioEl.pause();
         musicBtn.textContent = "Reproducir";
         musicStatus.textContent = "Música en pausa";
+        musicBar.classList.remove("playing");
       }
     }
+
+    function resetStartPosition() {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      document.getElementById("envelope-card")?.classList.remove("open");
+      document.getElementById("envelope-screen")?.classList.remove("opened");
+      document.body.classList.add("locked");
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      musicBtn.textContent = "Reproducir";
+      musicBar.classList.remove("playing");
+    }
+
+    window.addEventListener("DOMContentLoaded", resetStartPosition);
+    window.addEventListener("pageshow", resetStartPosition);
 
     (function initGuest() {
       const guest = new URLSearchParams(window.location.search).get("para");
@@ -1249,6 +1302,7 @@
     function openInvitation() {
       window.scrollTo(0, 0);
       document.getElementById("envelope-card").classList.add("open");
+      startAudioAuto();
       setTimeout(() => {
         document.getElementById("envelope-screen").classList.add("opened");
         document.body.classList.remove("locked");
